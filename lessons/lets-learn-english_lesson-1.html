@@ -58,6 +58,7 @@ article{opacity:1;translate:0!important;transition:none;margin:5vh 0}.face{scale
 #lex{position:fixed;inset:auto 0 0;margin:0 auto;width:min(100%,520px);max-width:100%;max-height:82vh;max-height:82svh;border:0;border-radius:30px 30px 0 0;padding:0 14px calc(24px + env(safe-area-inset-bottom));background:#fffaf0;color:#2a1c14;overflow-y:auto;overscroll-behavior:contain}#lex[open]{animation:sheet .45s cubic-bezier(.2,1.1,.4,1)}@keyframes sheet{from{translate:0 100%}}#lex::backdrop{background:#14213dbb}
 #lex header{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;padding:14px 2px 6px;background:#fffaf0}#lex h2{margin:0;font-size:1.6rem;color:var(--v)}#lex header button{width:40px;height:40px;border-radius:50%;background:#f1e6d2}#lex p{margin:0 2px;font-size:.9rem}#lex h3{font:400 1.15rem var(--d);margin:18px 2px 10px}
 .lx{display:grid;grid-template-columns:1fr 1fr;gap:12px}.lx.long{grid-template-columns:1fr}.lx button{background:#fff;border-radius:16px;padding:11px 8px;box-shadow:0 4px 0 #e5d8c3}.lx b{display:block;color:#c91f4a;font-size:1.15rem}.lx b i{font-style:normal;font-size:.65rem;margin-left:7px;opacity:.6}.lx span{display:block;max-height:0;overflow:hidden;visibility:hidden;opacity:0;color:#1f6b4a;font-weight:700;transition:.3s}.lx [aria-expanded=true]{box-shadow:0 4px 0 var(--j)}.lx [aria-expanded=true] span{max-height:5em;visibility:visible;opacity:1}
+#home,#home2{display:none;text-decoration:none;font-weight:700;border-radius:99px}#home{position:fixed;left:8px;top:calc(20px + env(safe-area-inset-top));z-index:20;width:34px;height:34px;place-items:center;background:#14213dcc;color:#fffaf0;font-size:1.3rem;box-shadow:0 0 0 2px #ffd23f}.hosted #stage:not(.home)~#home{display:grid}#home2{width:max-content;margin:12px auto 0;padding:5px 16px;background:#14213db3;color:#fffaf0;font-size:.85rem}.hosted #home2{display:block}.hosted #lexbtn{left:50px}
 </style></head><body>
 <section id="stage" class="home"><div id="shake"><div id="cam"><img alt="Bek et Kloé dans une friperie"></div></div><div id="veil"></div><div id="fx"></div><div id="bars"></div><nav id="langs"><p id="tip"><span></span></p></nav><p id="cap" aria-live="polite"></p><div id="talk"></div>
 <div id="cover"><h1 aria-label="Let’s learn English!"></h1><button class="big" data-t="enter"></button></div>
@@ -245,4 +246,12 @@ d.append(el('h3','',[['Les mots','Palabras','Palavras','Parole'],['Les expressio
 d.onclick=e=>{if(e.target==d&&e.clientY<d.getBoundingClientRect().top)d.close()};
 const low=()=>{document.body.classList.toggle('low',scrollY>innerHeight*.4)};addEventListener('scroll',low,{passive:true});low();
 $$('#langs button').forEach(b=>b.addEventListener('click',label));label()}
+
+/* Retour à l’index : seulement en ligne, ou si le dossier lessons/ est conservé */
+if(/^http/.test(location.protocol)||/\/lessons\/[^/]*$/.test(location.pathname)){document.documentElement.classList.add('hosted');
+const a=el('a','','‹'),c=el('a','','');a.id='home';c.id='home2';a.href=c.href='../index.html';S.after(a);$('#cover').append(c);
+const name=()=>{const t=['Toutes les leçons','Todas las lecciones','Todas as lições','Tutte le lezioni'][L];c.textContent='‹ '+t;a.setAttribute('aria-label',t)};
+$$('#langs button').forEach((b,i)=>b.addEventListener('click',()=>{try{localStorage.setItem('bk-l',i)}catch(e){}name()}));
+let n=NaN;try{n=parseInt(localStorage.getItem('bk-l'))}catch(e){}
+if(n>=0&&n<4)$$('#langs button')[n].click();else name()}
 </script></body></html>
