@@ -49,16 +49,16 @@ li a>span{display:block}
 </main>
 <script>
 /* Ordre : [fr, es, pt, it], comme dans les leçons */
-const INTRO=['Apprends l’anglais avec Bek et ses amies.','Aprende inglés con Bek y sus amigas.','Aprenda inglês com Bek e suas amigas.','Impara l’inglese con Bek e le sue amiche.'];
-const TITRES=[['Leçon 1 : la friperie','Lección 1: la tienda de segunda mano','Lição 1: o brechó','Lezione 1: il negozio dell’usato'],['Leçon 2 : au comptoir','Lección 2: en el mostrador','Lição 2: no balcão','Lezione 2: al bancone']];
+const INTRO=['Apprends l’anglais avec Bek et ses amies.','Aprende inglés con Bek y sus amigas.','Aprenda inglês com Bek e suas amigas.','Impara l’inglese con Bek e le sue amiche.','和Bek还有她的朋友们一起学英语。'];
+const TITRES=[['Leçon 1 : la friperie','Lección 1: la tienda de segunda mano','Lição 1: o brechó','Lezione 1: il negozio dell’usato','第一课：二手店'],['Leçon 2 : au comptoir','Lección 2: en el mostrador','Lição 2: no balcão','Lezione 2: al bancone','第二课：在柜台']];
 let L=0;try{L=+localStorage.getItem('bk-l')||0}catch(e){}
 const nav=document.querySelector('nav');
-['FR','ES','PT','IT'].forEach((n,i)=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>{L=i;try{localStorage.setItem('bk-l',i)}catch(e){}draw()};nav.append(b)});
+['FR','ES','PT','IT','中文'].forEach((n,i)=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>{L=i;try{localStorage.setItem('bk-l',i)}catch(e){}draw()};nav.append(b)});
 function draw(){
-  document.documentElement.lang=['fr','es','pt','it'][L];
+  document.documentElement.lang=['fr','es','pt','it','zh-Hans'][L];
   document.getElementById('intro').textContent=INTRO[L];
   document.querySelectorAll('[data-titre]').forEach(e=>e.textContent=TITRES[e.dataset.titre][L]);
-  const f=new Intl.DateTimeFormat(['fr-CA','es','pt-BR','it'][L],{dateStyle:'long',timeZone:'UTC'});
+  const f=new Intl.DateTimeFormat(['fr-CA','es','pt-BR','it','zh-CN'][L],{dateStyle:'long',timeZone:'UTC'});
   document.querySelectorAll('time').forEach(e=>e.textContent=f.format(new Date(e.dateTime)));
   [...nav.children].forEach((b,i)=>b.setAttribute('aria-pressed',i==L));
 }
