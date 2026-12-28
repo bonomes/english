@@ -105,7 +105,7 @@ const CUE=[
 [[0,()=>{pop('❓',82,16,13);cam(1,.6,.17,1.45,900)}],[1.29,()=>{cam(1,.5,.17,1.1,800);pop('🥗',50,44,26,1600)}],[2.29,()=>{shake();pop('🙄',80,18,14)}]],
 [[0,()=>{pop('⁉️',74,15,14);cam(2,.42,.2,1.15,600)}],[.74,()=>{cam(2,.42,.2,1.6,260,.3);flash();shake();stamp('NO!');pop('🥗',22,42,17);pop('❌',22,42,20)}],[2.11,()=>{cam(2,.46,.2,1.2,700);rays(50,45);pop('🍔',50,45,34,1900);burst(['🍔','🍟','✨'],50,45,22)}]],
 [[0,()=>cam(3,.51,.137,1.95,1100,.33)],[.49,()=>{flash();burst(['💛','✨','💖','⭐'],50,36,30)}]]];
-const say=k=>{ck=k;cap.innerHTML=k?X[k][L].split(' ').map((w,i)=>`<span style="animation-delay:${i*80}ms">${w}</span>`).join(' '):''};
+const say=k=>{ck=k;cap.innerHTML=k?X[k][L].match(L==4?/[A-Za-z]+|“?[^“A-Za-z][，。！？…”]*/g:/\S+/g).map((w,i)=>`<span style="animation-delay:${i*80}ms">${w}</span>`).join(L==4?'':' '):''};
 const wait=ms=>new Promise(r=>{const t=setTimeout(r,ms);skip=()=>{clearTimeout(t);r()}});
 const step=n=>$$('#bars i').forEach((b,i)=>b.classList.toggle('on',i<=n));
 async function story(){const id=++tok;hush();if(talk.children.length){end.hidden=true;await talk.animate({opacity:[1,0],translate:['0 0','0 30px']},350).finished;if(id!=tok)return}talk.innerHTML='';talk.className='';end.hidden=true;$('#cover').hidden=true;S.classList.remove('home');S.classList.add('playing');
@@ -116,15 +116,29 @@ function actions(){end.innerHTML='';const r=el('div','row','');r.append(el('butt
 const mk=t=>t.replace(/\*([^*]+)\*/g,'<b class="en-w">$1</b>').replace(/_([^_]+)_/g,'<b class="tr-w">$1</b>');
 CARDS.forEach(([f,h,,ks])=>{const a=el('article','',`<div class="face ${f}"></div><div class="say"><h3>${h}</h3><p></p><div class="chips"></div></div>`);ks.forEach(k=>{const b=el('button','','▶ '+LAB[k],()=>play(k));b.lang='en';a.querySelector('.chips').append(b)});$('#why').append(a);new IntersectionObserver(([x])=>x.isIntersecting&&a.classList.add('in'),{threshold:.25}).observe(a)});
 const lb=el('button','','',openLex),d=el('dialog','','');lb.id='lexbtn';d.id='lex';S.after(lb);document.body.append(d);
-function openLex(){d.innerHTML='';const h=el('header','',`<h2>${X.lex[L]}</h2>`);h.append(el('button','','✕',()=>{d.close()}));d.append(h,el('p','',X.hint[L]));LX.forEach((list,n)=>{const g=el('div',n?'lx long':'lx','');list.forEach(([en,k,...tr])=>{const b=el('button','',`<b lang="en">${en}<i>▶</i></b><span>${tr[L]}</span>`,()=>{const on=b.getAttribute('aria-expanded')!='true';b.setAttribute('aria-expanded',on);if(on)play(k)});b.setAttribute('aria-expanded',false);g.append(b)});d.append(el('h3','',[['Les mots','Palabras','Palavras','Parole'],['Les expressions','Expresiones','Expressões','Espressioni']][n][L]),g)});d.showModal();d.scrollTop=0}
+function openLex(){d.innerHTML='';const h=el('header','',`<h2>${X.lex[L]}</h2>`);h.append(el('button','','✕',()=>{d.close()}));d.append(h,el('p','',X.hint[L]));LX.forEach((list,n)=>{const g=el('div',n?'lx long':'lx','');list.forEach(([en,k,...tr])=>{const b=el('button','',`<b lang="en">${en}<i>▶</i></b><span>${tr[L]}</span>`,()=>{const on=b.getAttribute('aria-expanded')!='true';b.setAttribute('aria-expanded',on);if(on)play(k)});b.setAttribute('aria-expanded',false);g.append(b)});d.append(el('h3','',[['Les mots','Palabras','Palavras','Parole','单词'],['Les expressions','Expresiones','Expressões','Espressioni','常用句']][n][L]),g)});d.showModal();d.scrollTop=0}
 const low=()=>{document.body.classList.toggle('low',scrollY>innerHeight*.4)};addEventListener('scroll',low,{passive:true});low();
 let back=[];if(/^http/.test(location.protocol)||/\/lessons\/[^/]*$/.test(location.pathname)){document.documentElement.classList.add('hosted');back=[el('a','','‹'),el('a','','')];back[0].id='home';back[1].id='home2';back.forEach(a=>a.href='../index.html');S.after(back[0]);$('#cover').append(back[1])}
-function draw(){document.documentElement.lang=['fr','es','pt','it'][L];$('.big').textContent=X.enter[L];$('#why h2').textContent=X.h[L];$('#err').textContent=X.err[L];lb.textContent='📖 '+X.lex[L];if(back[0]){back[1].textContent='‹ '+X.back[L];back[0].setAttribute('aria-label',X.back[L])}if(ck)say(ck);
-$$('article p').forEach((p,i)=>p.innerHTML=CARDS[i][2][L].split(' ').map((w,j)=>`<span style="transition-delay:${.3+j*.03}s">${mk(w)}</span>`).join(' '));$$('#talk .bub').forEach(b=>b.querySelector('.tr').textContent=TR[b.dataset.i][L]);if(!end.hidden)actions();$$('#langs button').forEach((b,i)=>b.setAttribute('aria-pressed',i==L))}
+/* Version chinoise (L = 4) */
+['我想要……那个！','那个？你要沙拉？不是吧……','什么？不！我要芝士汉堡。','哦，那就好！'].forEach((t,i)=>TR[i].push(t));
+Object.entries({c1:'过了一会儿，在柜台前。',c2:'Bek已经看中了想吃的东西……',enter:'▶ 进入故事',again:'↻ 再看一遍',more:'看讲解 ↓',h:'她们刚才说了什么？',err:'声音没有播放，请再点一次。',back:'所有课程',lex:'词汇表',hint:'点一个词，看看它的意思。'}).forEach(([k,v])=>X[k].push(v));
+['中文说“我要”“你要”。英语也一样：*I* *want*，*you* *want*，*want* 不变。',
+'Bek指着远处的东西，所以说 *that*，就是“_那个_”。后面不需要量词。',
+'中文说“我要汉堡”，名字前面什么都没有。英语不能说 *I* *want* *cheeseburger*。要说 *the* *cheeseburger*：就是菜单上我们说的那一个。*the* 不用手指，*that* 要指。',
+'普通话里没有这个音，容易读成“z”或“d”。读 *that* 和 *the* 时，舌尖轻轻放在上齿下面，让声带振动。',
+'这里的 *Come* *on…* 是“_不是吧_”，不是“加油”或“快点”。*Oh,* *good!* 表示放心了：“_那就好_”。'].forEach((t,i)=>CARDS[i][2].push(t));
+['我','想要，要','那个','定冠词（中文没有）','沙拉','芝士汉堡'].forEach((t,i)=>LX[0][i].push(t));
+['我要','你要','沙拉','芝士汉堡','什么？','不！','不是吧！','那就好！'].forEach((t,i)=>LX[1][i].push(t));
+const box=(face,title,text,keys)=>{const a=el('aside','zx in',`<div class="face ${face}"></div><div class="say"><h3>${title}</h3><p>${mk(text)}</p><div class="chips"></div></div>`);a.lang='zh-Hans';keys.forEach(([w,k])=>a.querySelector('.chips').append(el('button','','▶ '+w,()=>play(k))));return a};
+{const c=$$('article');
+c[0].after(box('k','不用“吗”','中文问问题常加“吗”。英语这里什么都不加，只要句尾的声音往上走：*You* *want* *the* *salad?*',[['You want the salad?','you-want-the-salad']]));
+c[3].after(box('','结尾的 t 和 d','*want*、*what*、*salad* 结尾的 t 和 d 很轻，但不能丢，也不要加元音。',[['want','want'],['What?','what'],['salad','salad']]))}
+function draw(){$$(".zx").forEach(a=>a.hidden=L!=4);document.documentElement.lang=['fr','es','pt','it','zh-Hans'][L];$('.big').textContent=X.enter[L];$('#why h2').textContent=X.h[L];$('#err').textContent=X.err[L];lb.textContent='📖 '+X.lex[L];if(back[0]){back[1].textContent='‹ '+X.back[L];back[0].setAttribute('aria-label',X.back[L])}if(ck)say(ck);
+$$('article p').forEach((p,i)=>p.innerHTML=L==4?mk(CARDS[i][2][4]):CARDS[i][2][L].split(' ').map((w,j)=>`<span style="transition-delay:${.3+j*.03}s">${mk(w)}</span>`).join(' '));$$('#talk .bub').forEach(b=>b.querySelector('.tr').textContent=TR[b.dataset.i][L]);if(!end.hidden)actions();$$('#langs button').forEach((b,i)=>b.setAttribute('aria-pressed',i==L))}
 const tip=$('#tip'),sp=tip.querySelector('span');let n=L,done;
-const cue=()=>{const k=n++%4;sp.textContent=['Choisis ta langue','Elige tu idioma','Escolha seu idioma','Scegli la tua lingua'][k];$$('#langs button').forEach((b,i)=>b.classList.toggle('cue',i==k))};
+const cue=()=>{const k=n++%5;sp.textContent=['Choisis ta langue','Elige tu idioma','Escolha seu idioma','Scegli la tua lingua','选择语言'][k];$$('#langs button').forEach((b,i)=>b.classList.toggle('cue',i==k))};
 const stop=()=>{if(done)return;done=1;clearInterval(timer);$$('#langs button').forEach(b=>b.classList.remove('cue'));tip.remove()};
-['FR','ES','PT','IT'].forEach((t,i)=>$('#langs').append(el('button','',t,()=>{L=i;try{localStorage.setItem('bk-l',i)}catch(e){}stop();draw()})));
+['FR','ES','PT','IT','中文'].forEach((t,i)=>$('#langs').append(el('button','',t,()=>{L=i;try{localStorage.setItem('bk-l',i)}catch(e){}stop();draw()})));
 cue();const timer=setInterval(cue,2200);
 $('h1').innerHTML=['Let’s','learn','English!'].map((w,i)=>'<div aria-hidden="true">'+[...w].map((c,j)=>`<i style="animation-delay:${(i*4+j)*.09}s">${c}</i>`).join('')+'</div>').join('');
 $('#bars').innerHTML='<i></i>'.repeat(6);show(3);draw();
@@ -155,8 +169,8 @@ function levels(){$('#quiz h2').textContent=Q.h[L];const v=$('.lv');v.innerHTML=
 function zone(){const z=$('#zone');z.innerHTML='';if(!mode)return;const c=el('div','card','');z.append(c);mode=='help'?help(c):exo(c)}
 const picked=new Set;LAB['you-want-the-salad']='You want the salad?';
 H.push(['q',['Mêmes mots, même ordre : seule ta voix change. Elle monte à la fin pour demander.','Las mismas palabras en el mismo orden: solo cambia la voz, que sube al final para preguntar.','As mesmas palavras na mesma ordem: só muda a voz, que sobe no fim para perguntar.','Stesse parole, stesso ordine: cambia solo la voce, che sale alla fine per chiedere.'],['You','want','the','salad','?↗'],['you-want-the-salad']]);
-function help(c){const names=[['I want / you want','I want / you want','I want / you want','I want / you want'],['That','That','That','That'],['The','The','The','The'],['Poser la question','Hacer la pregunta','Fazer a pergunta','Fare la domanda']];
-c.append(el('h3','',['Qu’est-ce qui reste flou ?','¿Qué te confunde todavía?','O que ficou confuso?','Cosa non ti è chiaro?'][L]));
+function help(c){const names=[['I want / you want','I want / you want','I want / you want','I want / you want','I want / you want'],['That','That','That','That','That'],['The','The','The','The','The'],['Poser la question','Hacer la pregunta','Fazer a pergunta','Fare la domanda','怎么提问']];
+c.append(el('h3','',['Qu’est-ce qui reste flou ?','¿Qué te confunde todavía?','O que ficou confuso?','Cosa non ti è chiaro?','哪里还不明白？'][L]));
 const t=el('div','topics',''),out=el('div','','');
 const card=i=>{const[,x,d,a]=H[i],n=el('div','say2',`<h3 style="margin-top:22px">${names[i][L]}</h3><div class="demo">${d.map((w,j)=>`<b style="animation-delay:${j*.25}s">${w}</b>`).join('')}</div><p>${mk(x[L])}</p>`);n.dataset.i=i;a.forEach(k=>n.append(el('button','','▶ '+LAB[k],()=>{play(k)})));out.append(n);return n};
 H.forEach((h,i)=>{const b=el('button','',names[i][L],()=>{const on=!picked.has(i);on?picked.add(i):picked.delete(i);b.setAttribute('aria-pressed',on);if(on)card(i).scrollIntoView({behavior:'smooth',block:'nearest'});else out.querySelector(`[data-i="${i}"]`).remove()});b.setAttribute('aria-pressed',picked.has(i));t.append(b)});
@@ -173,5 +187,9 @@ fb.innerHTML=mk(Q[k][L]);if(k!='ok'){tray.animate({translate:['0','-10px','10px'
 play('no-'+want);party(icon[want]);go.hidden=true;if(!rd)fb.append(el('br','',''),el('button','go',Q.nx[L],()=>{rd=1;zone()}));else fb.append(el('h3','',Q.end[L]))}
 const go=el('button','go',Q.go[L],check);c.append(go,fb,el('button','alt',Q[typing?'tiles':'write'][L],()=>{mode=typing?'tiles':'type';zone()}))}
 function party(x){if(calm)return;const C=['#ff4f6d','#ffd23f','#1f6b4a','#3d5a98'];for(let i=0;i<40;i++){const p=el('i','conf',i%5?'':x);p.style.cssText=`left:${Math.random()*100}%;${i%5?'background:'+C[i%4]:'font-size:28px;font-style:normal'}`;document.body.append(p);p.animate({translate:['0 0',`${Math.random()*100-50}px 105vh`],rotate:['0deg',`${Math.random()*720}deg`]},{duration:1400+Math.random()*1200,easing:'ease-in'}).onfinish=()=>p.remove()}}
+{const add=(o,a)=>Object.entries(a).forEach(([k,v])=>o[k].push(v));
+add(Q,{h:'听懂了吗？',t:'在柜台前：轮到你回答！',w:'Bek想要',go:'🛎️ 点餐',nx:'下一个订单 →',write:'我想自己打字',tiles:'用点餐小票拼句子',ph:'用英语回答…',try:'现在试试',ok:'点餐成功！Bek很开心。',end:'太棒了，你会点餐了！',no:'先说 *No!*',food:'看看Bek想要什么：不是这道菜。',want:'少了动词：*I* *want*…',the:'差一点！在食物名字前面加 *the*。',ord:'顺序是：*No!* *I* *want* *the*，然后是食物名字。'});
+['太简单了！','应该懂了','还不太懂'].forEach((t,i)=>Q.lv[i].push(t));
+['换人称，动词不变：*want* 还是 *want*。','要伸手指过去？那就用 *that*。','选好食物，在前面加上 *the* 就行了！','词和顺序都一样，只有声音变了：问问题时句尾上扬。'].forEach((t,i)=>H[i][1].push(t))}
 $$('#langs button').forEach(b=>b.addEventListener('click',()=>{levels();zone()}));levels();
-</script></body></html>
+</script><style>aside.zx{display:flex;gap:10px;align-items:flex-end;width:min(100%,520px);margin:3vh 0}@media(max-width:480px){#tip{width:112px}#tip span{font-size:.62rem}#langs button{padding:5px 7px}}</style></body></html>
