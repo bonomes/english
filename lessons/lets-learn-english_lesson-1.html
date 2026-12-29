@@ -70,7 +70,7 @@ article{opacity:1;translate:0!important;transition:none;margin:5vh 0}.face{scale
 const TXT={
 fr:{
 "_bouton":"FR",
-"_code":"fr",
+"_code":"fr","ui.next":"Leçon suivante",
 "LINES.0.tr":"J’ai faim.",
 "LINES.1.tr":"T’as toujours faim.",
 "T.c1":"Vendredi après-midi, à la friperie.",
@@ -145,7 +145,7 @@ fr:{
 },
 es:{
 "_bouton":"ES",
-"_code":"es",
+"_code":"es","ui.next":"Lección siguiente",
 "LINES.0.tr":"Tengo hambre.",
 "LINES.1.tr":"Siempre tienes hambre.",
 "T.c1":"Viernes por la tarde, en una tienda de segunda mano.",
@@ -220,7 +220,7 @@ es:{
 },
 pt:{
 "_bouton":"PT",
-"_code":"pt",
+"_code":"pt","ui.next":"Próxima lição",
 "LINES.0.tr":"Tô com fome.",
 "LINES.1.tr":"Você tá sempre com fome.",
 "T.c1":"Sexta à tarde, no brechó.",
@@ -295,7 +295,7 @@ pt:{
 },
 it:{
 "_bouton":"IT",
-"_code":"it",
+"_code":"it","ui.next":"Lezione successiva",
 "LINES.0.tr":"Ho fame.",
 "LINES.1.tr":"Hai sempre fame.",
 "T.c1":"Venerdì pomeriggio, al negozio dell’usato.",
@@ -370,7 +370,7 @@ it:{
 },
 zh:{
 "_bouton":"中文",
-"_code":"zh-Hans",
+"_code":"zh-Hans","ui.next":"下一课",
 "LINES.0.tr":"我饿了。",
 "LINES.1.tr":"你怎么老是饿啊！",
 "T.c1":"星期五下午，在二手店。",
@@ -652,4 +652,6 @@ const fix=()=>{$$('.zx').forEach(a=>a.hidden=L!=a.dataset.l);if(SE())$$('article
 $$('#langs button').forEach(b=>b.addEventListener('click',fix));
 draw();cascade();levels();fix();if(L)$$('#langs button')[L].click()}
 </script>
+<style>#next{position:relative;z-index:1;display:block;width:max-content;margin:28px auto calc(36px + env(safe-area-inset-bottom));padding:14px 28px;border-radius:99px;background:#ff4f6d;color:#fff;font-weight:700;font-size:1.15rem;text-decoration:none;box-shadow:0 5px 0 #a8243c}</style>
+<script>if(document.documentElement.classList.contains('hosted')){const a=el('a','','');a.id='next';a.href='lets-learn-english_lesson-2.html';document.body.append(a);const show=()=>a.textContent=tr('ui.next')[L]+' →';$$('#langs button').forEach(b=>b.addEventListener('click',show));show()}</script>
 </body></html>
