@@ -70,7 +70,7 @@ article{opacity:1;translate:0!important;transition:none;margin:5vh 0}.face{scale
 const TXT={
 fr:{
 "_bouton":"FR",
-"_code":"fr",
+"_code":"fr","ui.next":"Leçon suivante",
 "TR.0":"Je veux… ça !",
 "TR.1":"Ça ? Tu veux la salade ? Voyons donc…",
 "TR.2":"Quoi ? Non ! Je veux le cheeseburger.",
@@ -138,7 +138,7 @@ fr:{
 },
 es:{
 "_bouton":"ES",
-"_code":"es",
+"_code":"es","ui.next":"Lección siguiente",
 "TR.0":"¡Quiero… eso!",
 "TR.1":"¿Eso? ¿Quieres la ensalada? No inventes…",
 "TR.2":"¿Qué? ¡No! Quiero la hamburguesa con queso.",
@@ -206,7 +206,7 @@ es:{
 },
 pt:{
 "_bouton":"PT",
-"_code":"pt",
+"_code":"pt","ui.next":"Próxima lição",
 "TR.0":"Eu quero… aquilo!",
 "TR.1":"Aquilo? Você quer a salada? Ah, para…",
 "TR.2":"O quê? Não! Eu quero o x-burger.",
@@ -274,7 +274,7 @@ pt:{
 },
 it:{
 "_bouton":"IT",
-"_code":"it",
+"_code":"it","ui.next":"Lezione successiva",
 "TR.0":"Voglio… quello!",
 "TR.1":"Quello? Vuoi l’insalata? Ma dai…",
 "TR.2":"Cosa? No! Voglio il cheeseburger.",
@@ -342,7 +342,7 @@ it:{
 },
 zh:{
 "_bouton":"中文",
-"_code":"zh-Hans",
+"_code":"zh-Hans","ui.next":"下一课",
 "TR.0":"我想要……那个！",
 "TR.1":"那个？你要沙拉？不是吧……",
 "TR.2":"什么？不是！我要芝士汉堡。",
@@ -528,4 +528,6 @@ const go=el('button','go',Q.go[L],check);c.append(go,fb,el('button','alt',Q[typi
 function party(x){if(calm)return;const C=['#ff4f6d','#ffd23f','#1f6b4a','#3d5a98'];for(let i=0;i<40;i++){const p=el('i','conf',i%5?'':x);p.style.cssText=`left:${Math.random()*100}%;${i%5?'background:'+C[i%4]:'font-size:28px;font-style:normal'}`;document.body.append(p);p.animate({translate:['0 0',`${Math.random()*100-50}px 105vh`],rotate:['0deg',`${Math.random()*720}deg`]},{duration:1400+Math.random()*1200,easing:'ease-in'}).onfinish=()=>p.remove()}}
 
 $$('#langs button').forEach(b=>b.addEventListener('click',()=>{levels();zone()}));levels();
-</script><style>aside.zx{display:flex;gap:10px;align-items:flex-end;width:min(100%,520px);margin:3vh 0}@media(max-width:480px){#tip{width:112px}#tip span{font-size:.62rem}#langs button{padding:5px 7px}}</style></body></html>
+</script><style>aside.zx{display:flex;gap:10px;align-items:flex-end;width:min(100%,520px);margin:3vh 0}@media(max-width:480px){#tip{width:112px}#tip span{font-size:.62rem}#langs button{padding:5px 7px}}</style><style>#next{position:relative;z-index:1;display:block;width:max-content;margin:28px auto calc(36px + env(safe-area-inset-bottom));padding:14px 28px;border-radius:99px;background:#ff4f6d;color:#fff;font-weight:700;font-size:1.15rem;text-decoration:none;box-shadow:0 5px 0 #a8243c}</style>
+<script>if(document.documentElement.classList.contains('hosted')){const a=el('a','','');a.id='next';a.href='lets-learn-english_lesson-3.html';document.body.append(a);const show=()=>a.textContent=tr('ui.next')[L]+' →';$$('#langs button').forEach(b=>b.addEventListener('click',show));show()}</script>
+</body></html>
