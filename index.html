@@ -42,6 +42,7 @@ li.pile.open:before{display:none}
 .pile.open>a:hover{rotate:2deg}
 .pile.open .ranger{display:block;flex-basis:100%;max-width:12em;min-height:44px}
 @media(prefers-reduced-motion:reduce){.pile.open>a:hover{rotate:none}}
+:lang(ru) strong{font:700 1.45rem/1.25 'Shantell Sans',system-ui,sans-serif}
 </style>
 </head>
 <body>
@@ -134,14 +135,15 @@ zh:{
 "ui.2":"第二课：在柜台",
 "ui.3":"第三课：吃饭时",
 "_sansEspaces":true
-}
+},
+ru:{"_bouton": "RU", "_code": "ru", "_locale": "ru-RU", "ui.0": "Учи английский с Bek и её подругами.", "ui.1": "Урок 1: секонд-хенд", "ui.2": "Урок 2: у прилавка", "ui.3": "Урок 3: за столом"}
 };
 const LANGUES=Object.keys(TXT),tr=k=>LANGUES.map(l=>TXT[l][k]),SE=()=>TXT[LANGUES[L]]._sansEspaces;
 </script>
 <script>
 /* Ordre : [fr, es, pt, it], comme dans les leçons */
 const INTRO=tr('ui.0');
-const TITRES=[tr('ui.1'),tr('ui.2'),tr('ui.3'),["1a · complément","1a · complemento","1a · complemento","1a · complemento","1a · 补充"],["1b · complément","1b · complemento","1b · complemento","1b · complemento","1b · 补充"]];
+const TITRES=[tr('ui.1'),tr('ui.2'),tr('ui.3'),["1a · complément","1a · complemento","1a · complemento","1a · complemento","1a · 补充","1a · дополнение"],["1b · complément","1b · complemento","1b · complemento","1b · complemento","1b · 补充","1b · дополнение"]];
 let L=0;try{L=+localStorage.getItem('bk-l')||0}catch(e){}if(!(L>=0&&L<LANGUES.length))L=0;
 const nav=document.querySelector('nav');
 tr('_bouton').forEach((n,i)=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>{L=i;try{localStorage.setItem('bk-l',i)}catch(e){}draw()};nav.append(b)});
@@ -154,7 +156,7 @@ function draw(){
   [...nav.children].forEach((b,i)=>b.setAttribute('aria-pressed',i==L));
 }
 draw();
-const P={plus:["+ 2 compléments","+ 2 complementos","+ 2 complementos","+ 2 complementi","+ 2 个补充"],go:["Ouvrir la leçon →","Abrir la lección →","Abrir a lição →","Apri la lezione →","打开课程 →"],close:["Ranger","Guardar","Guardar","Riponi","收起"]};
+const P={plus:["+ 2 compléments","+ 2 complementos","+ 2 complementos","+ 2 complementi","+ 2 个补充","+ 2 дополнения"],go:["Ouvrir la leçon →","Abrir la lección →","Abrir a lição →","Apri la lezione →","打开课程 →","Открыть урок →"],close:["Ranger","Guardar","Guardar","Riponi","收起","Свернуть"]};
 const pile=document.querySelector('.pile'),tete=pile.querySelector('.tete'),ouvert=()=>pile.classList.contains('open');
 const label=()=>{pile.querySelector('.tag').textContent=P[ouvert()?'go':'plus'][L];pile.querySelector('.ranger').textContent=P.close[L]};
 const etat=o=>{pile.classList.toggle('open',o);tete.setAttribute('aria-expanded',o);pile.querySelectorAll('.sup').forEach(e=>e.inert=!o);label();try{sessionStorage.setItem('bk-pile',o?1:'')}catch(e){}};
